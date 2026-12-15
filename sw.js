@@ -1,4 +1,4 @@
-const CACHE = "eiken4-tango-v1";
+const CACHE = "eiken4-tango-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest",
   "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png"];
 self.addEventListener("install", (e) => {

@@ -103,8 +103,24 @@
   }
   .progress-track { margin-top: 0.75rem; height: 0.75rem; overflow: hidden; border-radius: 999px; background: var(--apricot-soft); }
   .progress-fill { height: 100%; border-radius: 999px; background: var(--apricot); transition: width 0.25s; }
-  .goal-banner { margin-top: 0.75rem; border-radius: 1.5rem; background: var(--pink-soft); padding: 0.75rem 1rem; text-align: center; line-height: 1.4; }
-  .study-card { margin-top: 1.25rem; border-radius: 2rem; padding: 1.5rem; box-shadow: 0 1px 3px rgba(74,52,40,0.08); background: var(--surface); }
+  .goal-banner { margin: 0; border-radius: 1.25rem; background: var(--pink-soft); padding: 0.625rem 0.875rem; text-align: left; line-height: 1.35; }
+  .goal-title { display: block; margin-top: 0.125rem; text-align: left; }
+  .progress-row { margin-top: 0.5rem; display: flex; align-items: center; gap: 0.625rem; }
+  .progress-row .progress-track { flex: 1; margin-top: 0; height: 0.5rem; }
+  .sentence-preview { margin: 0.625rem 0 0; padding: 0.5rem 0.75rem; border-radius: 1rem; background: var(--surface); color: var(--dim); font-size: 1rem; font-weight: 700; line-height: 1.55; text-align: left; overflow-wrap: anywhere; }
+  .sentence-preview .current { color: var(--accent); background: var(--pink-soft); border-radius: 0.375rem; padding: 0 0.1875rem; }
+  .sentence-preview .current.chunk-current { color: var(--mint); background: var(--mint-soft); }
+  .bottom-rows { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .judge-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+  .action-btn { border: 2px solid var(--border); background: var(--surface); border-radius: 999px; padding: 0.625rem 0.5rem; font-weight: 700; white-space: nowrap; }
+  .action-btn.listen { background: var(--apricot-soft); border-color: var(--apricot-soft); }
+  .judge-btn { border: 2px solid var(--border); background: var(--surface); border-radius: 999px; padding: 0.75rem 0.5rem; font-size: 1.0625rem; font-weight: 700; white-space: nowrap; }
+  .judge-btn.selected-learning { background: var(--apricot-soft); border-color: var(--apricot); color: var(--text); }
+  .judge-btn.selected-perfect { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .judge-btn.next-btn { background: var(--mint); border-color: var(--mint); color: #fff; }
+  .translation-box { margin: 0; border-radius: 1rem; background: var(--apricot-soft); padding: 0.625rem 0.875rem; font-size: 1rem; text-align: left; }
+  .study-card { margin-top: 0.625rem; border-radius: 1.5rem; padding: 1rem; box-shadow: 0 1px 3px rgba(74,52,40,0.08); background: var(--surface); }
   .study-card.chunk { background: var(--mint-soft); }
   .study-card.symbol { background: var(--apricot-soft); }
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
@@ -114,22 +130,22 @@
   .chip.white { background: var(--surface); color: var(--mint); }
   .chip.accent { background: var(--accent); color: var(--on-accent); }
   .chip.form-label { background: var(--bg); color: var(--dim); }
-  .big-form { text-align: center; font-size: 3rem; font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
-  .big-form.symbol { font-size: 4.5rem; }
-  .form-row { margin-top: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+  .big-form { text-align: center; font-size: 2.5rem; font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+  .big-form.symbol { font-size: 3.5rem; }
+  .form-row { margin-top: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
   .speak-btn {
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     width: 3rem; height: 3rem; border-radius: 999px; font-size: 1.5rem; background: var(--apricot-soft);
   }
   .speak-btn.on-soft { background: var(--surface); }
-  .answer-box { margin-top: 2rem; border-radius: 1.5rem; background: var(--bg); padding: 1rem 1.25rem; text-align: center; }
-  .answer-meaning { font-size: 1.875rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+  .answer-box { margin-top: 0.75rem; border-radius: 1.25rem; background: var(--bg); padding: 0.75rem 1rem; text-align: center; }
+  .answer-meaning { font-size: 1.5rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
   .mark-grid { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .mark-btn { border-radius: 999px; padding: 1rem; font-size: 1.125rem; font-weight: 700; }
   .mark-again { border: 2px solid var(--border); background: var(--surface); }
   .mark-known { background: var(--accent); color: var(--on-accent); }
   .flip-btn { margin-top: 2rem; }
-  .sentence-text { font-size: 1.5rem; font-weight: 700; line-height: 1.7; margin: 0; }
+  .sentence-text { font-size: 1.375rem; font-weight: 700; line-height: 1.6; margin: 0; text-align: left; }
   .word-btn { border-radius: 0.5rem; padding: 0.125rem 0.25rem; font-size: inherit; font-weight: inherit; min-height: 0; }
   .word-btn.chunk { text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 4px; text-underline-offset: 4px; }
   .word-btn.tapped { background: var(--pink-soft); }
@@ -138,7 +154,8 @@
   .info-box { margin-top: 1rem; border-radius: 1.5rem; background: var(--bg); padding: 1rem 1.25rem; }
   .info-box.apricot { background: var(--apricot-soft); }
   .listen-btn { margin-top: 0.75rem; border-radius: 999px; background: var(--apricot-soft); padding: 0.5rem 1.25rem; font-weight: 700; }
-  .nav-row-top { margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .nav-row-top { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+  .nav-row-top .pill-btn, .nav-row-top .nav-btn { padding: 0.5rem 0.25rem; font-size: 0.875rem; white-space: nowrap; }
   .nav-btn { border: 2px solid var(--border); background: var(--surface); border-radius: 999px; padding: 0.5rem 1.25rem; font-weight: 700; }
   .overlay {
     position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
@@ -179,7 +196,7 @@
   /* カード画面では横の動きをアプリが受け取る（右スワイプで前のカードへ。
      付けないとブラウザの「戻る」動きに取られて戻れない）。
      縦スクロールは今までどおりブラウザに任せる。 */
-  .study-wrap { touch-action: pan-y; overscroll-behavior-x: none; }
+  .study-wrap { touch-action: pan-y; overscroll-behavior-x: none; padding-top: 0.5rem; }
   /* スクロール中も右上に常に出る小さいボタン */
   .scroll-top-btn {
     position: fixed; z-index: 40; white-space: nowrap;
@@ -227,8 +244,6 @@
   .guide-nav { margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .guide-next-btn { border-radius: 999px; background: var(--mint); color: #fff; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 700; }
 </style>
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
 </head>
 <body>
 <main id="app"></main>
@@ -288,6 +303,7 @@ function h(tag, attrs, children) {
   var el = document.createElement(tag);
   if (attrs) {
     Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] == null || attrs[k] === false) return;
       if (k === "class") el.className = attrs[k];
       else if (k === "text") el.textContent = attrs[k];
       else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), attrs[k]);
@@ -535,8 +551,10 @@ function renderChapter(key) {
 var study = null;
 function startStudy(sentenceId) {
   // どの文を選んでも、最初の単語から始める。
-  study = { sentenceId: sentenceId, step: 0, revealed: false,
+  study = { sentenceId: sentenceId, step: 0, revealed: true, judgment: "learning",
             showTranslation: false, tappedWordId: null, tappedPunctId: null, celebrating: false };
+  var first = currentSentence();
+  if (first.units[0] && unitStatus(first.units[0]) === "known") study.judgment = "perfect";
   view = { name: "study" };
   render();
   speakCurrentCard();
@@ -560,12 +578,72 @@ function speakCurrentCard() {
 function goStep(next) {
   var s = currentSentence();
   study.step = Math.max(0, Math.min(next, s.units.length));
-  study.revealed = false;
+  study.revealed = true;
+  var nextUnit = study.step < s.units.length ? s.units[study.step] : null;
+  study.judgment = nextUnit
+    ? (unitStatus(nextUnit) === "known" ? "perfect" : "learning")
+    : (sentenceDone(s) ? "perfect" : "learning");
   study.showTranslation = false;
   study.tappedWordId = null;
   study.tappedPunctId = null;
   render();
   speakCurrentCard();
+}
+
+
+// カードの上に例文を小さく出し、今の単語・塊・記号だけ色を付ける。
+function sentencePreview(s, unit) {
+  var punctByWordId = new Map(s.punctuation.map(function (p) { return [p.afterWordId, p]; }));
+  var p = h("p", { "class": "sentence-preview", "aria-label": "例文 " + s.text });
+  s.words.forEach(function (w) {
+    var current = false;
+    if (unit && unit.kind === "単語") current = w.label === unit.label;
+    if (unit && unit.kind === "塊") {
+      current = !!w.label && w.label.indexOf("単語(" + unit.unit + "-") === 0;
+    }
+    p.appendChild(h("span", current
+      ? { "class": "current" + (unit.kind === "塊" ? " chunk-current" : ""), text: w.surface }
+      : { text: w.surface }));
+    var punct = punctByWordId.get(w.id);
+    if (punct) {
+      var punctCurrent = unit && unit.kind === "記号" && punct.id === unit.refId;
+      p.appendChild(h("span", punctCurrent ? { "class": "current", text: punct.symbol } : { text: punct.symbol }));
+    }
+    p.appendChild(document.createTextNode(" "));
+  });
+  return p;
+}
+
+// 下側の2列。「例文を聞く」「訳を見る」の下に
+// 「学習中」「完璧」「次へ」を並べる。学習中がデフォルト。
+function bottomRows(s, onNext) {
+  var wrap = h("div", { "class": "bottom-rows" }, [
+    h("div", { "class": "action-row" }, [
+      h("button", { type: "button", "class": "action-btn listen",
+        "aria-label": "例文を読み上げる", text: "🔊 例文を聞く",
+        onclick: function () { speak(s.text.replace(/\b[AB]:\s*/g, "")); } }),
+      h("button", { type: "button", "class": "action-btn",
+        text: study.showTranslation ? "訳をかくす" : "訳を見る",
+        onclick: function () { study.showTranslation = !study.showTranslation; render(); } })
+    ]),
+    study.showTranslation
+      ? h("p", { "class": "translation-box", text: s.translation }) : null,
+    h("div", { "class": "judge-row", role: "group", "aria-label": "覚え具合" }, [
+      h("button", { type: "button",
+        "class": "judge-btn" + (study.judgment === "learning" ? " selected-learning" : ""),
+        "aria-pressed": study.judgment === "learning" ? "true" : "false",
+        text: "学習中",
+        onclick: function () { study.judgment = "learning"; render(); } }),
+      h("button", { type: "button",
+        "class": "judge-btn" + (study.judgment === "perfect" ? " selected-perfect" : ""),
+        "aria-pressed": study.judgment === "perfect" ? "true" : "false",
+        text: "完璧",
+        onclick: function () { study.judgment = "perfect"; render(); } }),
+      h("button", { type: "button", "class": "judge-btn next-btn", text: "次へ",
+        onclick: onNext })
+    ])
+  ]);
+  return wrap;
 }
 
 function renderStudy() {
@@ -577,41 +655,42 @@ function renderStudy() {
   var idx = SENTENCES.findIndex(function (x) { return x.id === s.id; });
   var nextSentence = SENTENCES[idx + 1];
 
-  var wrap = h("div", { "class": "pt-4 study-wrap" }, [
-    h("div", { "class": "row-between" }, [
-      h("button", { type: "button", "class": "pill-btn", text: "一覧へ戻る",
-        onclick: function () { view = { name: "chapter", chapter: s.chapter }; render(); } }),
-      h("span", { "class": "small bold dim", text: totalSteps + "枚のうち" + (clamped + 1) + "枚目" })
-    ]),
-    h("div", { "class": "progress-track", role: "progressbar",
-      "aria-valuenow": String(clamped + 1), "aria-valuemax": String(totalSteps),
-      "aria-label": "目標までの進み具合" }, [
-      h("div", { "class": "progress-fill", style: "width:" + ((clamped + 1) / totalSteps) * 100 + "%" })
-    ]),
+  var wrap = h("div", { "class": "study-wrap" }, [
     h("p", { "class": "goal-banner" }, [
       h("span", { "class": "kicker", style: "display:block",
         text: "今日の目標・" + s.chapter + " ステップ" + s.step + "（" + s.order + "文目）" }),
-      h("span", { "class": "bold", style: "display:block;margin-top:0.125rem", text: s.goalTitle }),
-      s.newElement ? h("span", { "class": "small dim", style: "display:block;margin-top:0.25rem",
+      h("span", { "class": "bold goal-title", text: s.goalTitle }),
+      s.newElement ? h("span", { "class": "small dim", style: "display:block;margin-top:0.125rem;text-align:left",
         text: "新しく増えるもの：" + s.newElement }) : null
     ])
   ]);
 
   function cardNav(className) {
     var nav = h("nav", { "class": className, "aria-label": "カードの移動" }, [
+      h("button", { type: "button", "class": "pill-btn", text: "一覧へ戻る",
+        onclick: function () { view = { name: "chapter", chapter: s.chapter }; render(); } }),
       h("button", { type: "button", "class": "nav-btn", text: "前のカードへ",
         disabled: clamped === 0 ? "disabled" : null,
-        onclick: function () { goStep(clamped - 1); } })
-    ]);
-    if (!isSentenceStep) {
-      nav.appendChild(h("button", { type: "button", "class": "nav-btn",
+        onclick: function () { goStep(clamped - 1); } }),
+      h("button", { type: "button", "class": "nav-btn",
         text: clamped === s.units.length - 1 ? "最後に読もう" : "次のカードへ",
-        onclick: function () { goStep(clamped + 1); } }));
-    }
+        disabled: isSentenceStep ? "disabled" : null,
+        onclick: function () { goStep(clamped + 1); } })
+    ]);
     return nav;
   }
-  // 移動ボタンはカードの上に置く。
+  // 一覧へ戻る・前のカードへ・次のカードへを1列に並べる。
   wrap.appendChild(cardNav("nav-row-top"));
+  wrap.appendChild(h("div", { "class": "progress-row" }, [
+    h("div", { "class": "progress-track", role: "progressbar",
+      "aria-valuenow": String(clamped + 1), "aria-valuemax": String(totalSteps),
+      "aria-label": "目標までの進み具合" }, [
+      h("div", { "class": "progress-fill", style: "width:" + ((clamped + 1) / totalSteps) * 100 + "%" })
+    ]),
+    h("span", { "class": "small bold dim", style: "white-space:nowrap",
+      text: totalSteps + "枚のうち" + (clamped + 1) + "枚目" })
+  ]));
+  wrap.appendChild(sentencePreview(s, unit));
   if (!isSentenceStep && unit) wrap.appendChild(unitCard(s, unit));
   if (isSentenceStep) wrap.appendChild(sentenceCard(s, nextSentence));
   app.appendChild(wrap);
@@ -632,9 +711,9 @@ function unitCard(s, unit) {
     unit.kind === "塊" && unit.chunkKind
       ? h("span", { "class": "chip white", text: unit.chunkKind }) : null,
     status === "known"
-      ? h("span", { "class": "small bold", style: "color:var(--accent)", text: "🐾 覚えた" }) : null,
+      ? h("span", { "class": "small bold", style: "color:var(--accent)", text: "🐾 完璧" }) : null,
     status === "again"
-      ? h("span", { "class": "small bold dim", text: "まだあやしい" }) : null
+      ? h("span", { "class": "small bold dim", text: "学習中" }) : null
   ]);
   card.appendChild(chips);
 
@@ -663,29 +742,18 @@ function unitCard(s, unit) {
     card.appendChild(h("p", { "class": "small dim center mt-2", text: unit.constituents + " の塊だよ" }));
   }
 
-  if (!study.revealed) {
-    card.appendChild(h("button", { type: "button", "class": "apricot-btn flip-btn",
-      style: "padding:1rem;font-size:1.125rem", text: "こたえを見る",
-      onclick: function () { study.revealed = true; render(); } }));
-  } else {
-    var answer = h("div", { style: "margin-top:2rem" }, [
-      h("div", { "class": "answer-box", style: "margin-top:0" }, [
-        h("p", { "class": "answer-meaning", text: unit.meaning }),
-        h("p", { "class": "small dim", style: "margin:0.5rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.5rem" }, [
-          unit.pos ? h("span", { text: unit.pos }) : null,
-          unit.nameKind ? h("span", { "class": "chip", text: unit.nameKind }) : null
-        ]),
-        unit.note ? h("p", { "class": "small dim mt-2", text: unit.note }) : null
-      ]),
-      h("div", { "class": "mark-grid" }, [
-        h("button", { type: "button", "class": "mark-btn mark-again", text: "まだあやしい",
-          onclick: function () { mark(unit, "again"); } }),
-        h("button", { type: "button", "class": "mark-btn mark-known", text: "覚えた🐾",
-          onclick: function () { mark(unit, "known"); } })
-      ])
-    ]);
-    card.appendChild(answer);
-  }
+  var answer = h("div", { "class": "answer-box" }, [
+    h("p", { "class": "answer-meaning", text: unit.meaning }),
+    h("p", { "class": "small dim", style: "margin:0.375rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.5rem" }, [
+      unit.pos ? h("span", { text: unit.pos }) : null,
+      unit.nameKind ? h("span", { "class": "chip", text: unit.nameKind }) : null
+    ]),
+    unit.note ? h("p", { "class": "small dim mt-2", text: unit.note }) : null
+  ]);
+  card.appendChild(answer);
+  card.appendChild(bottomRows(s, function () {
+    mark(unit, study.judgment === "perfect" ? "known" : "again");
+  }));
   return card;
 }
 function mark(unit, status) {
@@ -730,10 +798,6 @@ function sentenceCard(s, nextSentence) {
   });
   card.appendChild(textP);
 
-  card.appendChild(h("button", { type: "button", "class": "listen-btn",
-    "aria-label": "例文を読み上げる", text: "🔊 例文を聞く",
-    onclick: function () { speak(s.text.replace(/\b[AB]:\s*/g, "")); } }));
-
   var tapped = s.words.find(function (w) { return w.id === study.tappedWordId; });
   if (tapped) {
     card.appendChild(h("div", { "class": "info-box", role: "status" }, [
@@ -751,35 +815,22 @@ function sentenceCard(s, nextSentence) {
     ]));
   }
 
-  card.appendChild(h("button", { type: "button", "class": "outline-btn mt-4",
-    text: study.showTranslation ? "訳をかくす" : "訳を見る",
-    onclick: function () { study.showTranslation = !study.showTranslation; render(); } }));
-  if (study.showTranslation) {
-    card.appendChild(h("p", { "class": "info-box apricot", style: "font-size:1.125rem", text: s.translation }));
-  }
-
-  var done = sentenceDone(s);
-  card.appendChild(h("button", { type: "button",
-    "class": done ? "outline-btn mt-4" : "primary-btn mt-4",
-    style: "padding:1rem",
-    text: done ? "言えるようになった🐾（押すと取り消し）" : "読めた！言えるようになった🐾",
-    onclick: function () {
-      if (done) { delete progress.done[s.id]; }
-      else { progress.done[s.id] = true; study.celebrating = true; }
+  card.appendChild(bottomRows(s, function () {
+    if (study.judgment === "perfect") {
+      if (!sentenceDone(s)) {
+        progress.done[s.id] = true;
+        study.celebrating = true;
+        saveProgress();
+        render();
+        return;
+      }
+    } else if (sentenceDone(s)) {
+      delete progress.done[s.id];
       saveProgress();
-      render();
-    } }));
-
-  if (nextSentence) {
-    var label = nextSentence.chapter !== s.chapter
-      ? "次は" + nextSentence.chapter + (nextSentence.chapterTitle ? " " + nextSentence.chapterTitle : "") + "「" + nextSentence.goalTitle + "」へ進む"
-      : "次は「" + nextSentence.goalTitle + "」へ進む";
-    card.appendChild(h("button", { type: "button", "class": "apricot-btn mt-3", text: label,
-      onclick: function () { startStudy(nextSentence.id); } }));
-  } else {
-    card.appendChild(h("button", { type: "button", "class": "apricot-btn mt-3", text: "一覧にもどる🐾",
-      onclick: function () { view = { name: "chapter", chapter: s.chapter }; render(); } }));
-  }
+    }
+    if (nextSentence) startStudy(nextSentence.id);
+    else { view = { name: "chapter", chapter: s.chapter }; render(); }
+  }));
   return card;
 }
 
@@ -912,12 +963,6 @@ app.addEventListener("click", function (e) {
 
 render();
 
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
-  });
-}
 
 </script>
 </body>
