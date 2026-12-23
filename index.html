@@ -250,7 +250,7 @@
 <main id="app"></main>
 <script>
 "use strict";
-// 軽量版（ver5）：最初は章の一覧だけを読み込む。章の文とカードは
+// 軽量版（ver6）：最初は章の一覧だけを読み込む。章の文とカードは
 // data/chapter-NN.json に章ごとに分かれていて、章を選んだときに
 // その章だけを読み込む。一度読み込んだ章は端末の中（キャッシュ）に
 // 残るので、次からは通信なしでも開ける。画面・文字・色・記録の
@@ -259,7 +259,7 @@ var CHAPTER_META = [{"key":"第1章","title":"過去形を本格運用する1（
 var TOTAL_SENTENCES = 1229;
 var SENTENCES = [];
 var loadedChapterKey = null;
-var CACHE_NAME = "eiken4-tango-v5";
+var CACHE_NAME = "eiken4-tango-v6";
 var DATA_VERSION = "4";
 
 function chapterMeta(key) {
