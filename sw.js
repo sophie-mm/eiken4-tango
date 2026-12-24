@@ -4,7 +4,7 @@
    最初に全部は読み込まない（しょぼいスマホでも初回が軽いように）。 */
 "use strict";
 
-var CACHE = "eiken4-tango-v6";
+var CACHE = "eiken4-tango-v7";
 var PRECACHE = [
   "./",
   "./index.html",
