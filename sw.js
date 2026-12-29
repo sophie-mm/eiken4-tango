@@ -4,7 +4,7 @@
    最初に全部は読み込まない（しょぼいスマホでも初回が軽いように）。 */
 "use strict";
 
-var CACHE = "eiken4-tango-v9";
+var CACHE = "eiken4-tango-v10";
 var PRECACHE = [
   "./",
   "./index.html",
@@ -62,7 +62,7 @@ self.addEventListener("fetch", function (event) {
       })
     );
   } else {
-    /* 章のデータや画像はキャッシュ優先：一度開いた章は通信なしで開ける */
+    /* 章のデータ・画像・音声はキャッシュ優先：一度開いた章や聞いた音声ブロックは通信なしで使える（音声は最初に全部は読み込まない） */
     event.respondWith(
       caches.match(req).then(function (cached) {
         return cached || fetch(req).then(function (res) {

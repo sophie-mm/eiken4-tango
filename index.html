@@ -427,13 +427,112 @@ function expandAbbreviationsForSpeech(text) {
     return ABBREVIATION_READINGS[match] || match;
   });
 }
-function speak(text) {
+function speakTTS(text) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(expandAbbreviationsForSpeech(text));
   u.lang = "en-US";
   u.rate = 0.85;
   window.speechSynthesis.speak(u);
+}
+
+// 生成音源（ver9）：単語・塊1,490件と例文1,229文の音声が、
+// audio/ の28ブロックmp3に入っていて、eiken4-audio-index.json が
+// 各件の開始・終了位置を持つ。最初は読み込まず、初めて音を出すときに
+// 索引と必要なブロックだけを読み込む（初回を軽くするため）。
+// 一度読んだブロックは端末のキャッシュに残る。読めなかったときや
+// 記号のカードは、今までどおり端末の読み上げで読む。
+var AUDIO_INDEX_URL = "eiken4-audio-index.json?v=9";
+var audioIndexPromise = null;
+var audioWordByForm = null;
+var audioCtx = null;
+var audioSource = null;
+var audioBufferCache = { file: "", buffer: null };
+var speakSeq = 0;
+function loadAudioIndex() {
+  if (!audioIndexPromise) {
+    audioIndexPromise = fetch(AUDIO_INDEX_URL).then(function (res) {
+      if (!res.ok) throw new Error("audio index load failed");
+      return res.json();
+    }).then(function (index) {
+      audioWordByForm = {};
+      Object.keys(index.words).forEach(function (id) {
+        var entry = index.words[id];
+        audioWordByForm[entry.text.toLowerCase()] = entry;
+      });
+      return index;
+    }).catch(function (err) {
+      audioIndexPromise = null;
+      throw err;
+    });
+  }
+  return audioIndexPromise;
+}
+function playAudioEntry(entry, fallbackText, seq) {
+  var file = "audio/" + entry.file;
+  var bufferPromise;
+  if (audioBufferCache.file === file && audioBufferCache.buffer) {
+    bufferPromise = Promise.resolve(audioBufferCache.buffer);
+  } else {
+    bufferPromise = fetch(file).then(function (res) {
+      if (!res.ok) throw new Error("audio load failed");
+      return res.arrayBuffer();
+    }).then(function (ab) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx.decodeAudioData(ab);
+    }).then(function (buffer) {
+      audioBufferCache = { file: file, buffer: buffer };
+      return buffer;
+    });
+  }
+  return bufferPromise.then(function (buffer) {
+    if (seq !== speakSeq) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var play = function () {
+      if (seq !== speakSeq) return;
+      var src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(audioCtx.destination);
+      audioSource = src;
+      src.start(0, entry.start, Math.max(0.05, entry.end - entry.start));
+    };
+    if (audioCtx.state === "suspended") {
+      return audioCtx.resume().then(function () {
+        if (audioCtx.state === "running") play();
+        else if (seq === speakSeq) speakTTS(fallbackText);
+      });
+    }
+    play();
+  });
+}
+function speakGenerated(lookup, fallbackText) {
+  var seq = ++speakSeq;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (audioSource) { try { audioSource.stop(); } catch (e) { /* 止まらなくてもよい */ } audioSource = null; }
+  if (!(window.AudioContext || window.webkitAudioContext)) { speakTTS(fallbackText); return; }
+  loadAudioIndex().then(function (index) {
+    var entry = lookup(index);
+    if (!entry) throw new Error("audio entry not found");
+    return playAudioEntry(entry, fallbackText, seq);
+  }).catch(function () {
+    if (seq === speakSeq) speakTTS(fallbackText);
+  });
+}
+function speakUnit(unit) {
+  if (unit.kind === "記号") {
+    speakSeq++;
+    if (audioSource) { try { audioSource.stop(); } catch (e) { /* 止まらなくてもよい */ } audioSource = null; }
+    speakTTS(SYMBOL_EN[unit.studyForm] || unit.studyForm);
+    return;
+  }
+  speakGenerated(function () {
+    return audioWordByForm[unit.studyForm.toLowerCase()] || null;
+  }, unit.studyForm);
+}
+function speakSentence(s) {
+  speakGenerated(function (index) {
+    return index.sentences[s.id] || null;
+  }, s.text.replace(/\b[AB]:\s*/g, ""));
 }
 
 function h(tag, attrs, children) {
@@ -712,11 +811,11 @@ function speakCurrentCard() {
   var s = currentSentence();
   var step = Math.min(study.step, s.units.length);
   if (step === s.units.length) {
-    speak(s.text.replace(/\b[AB]:\s*/g, ""));
+    speakSentence(s);
     return;
   }
   var unit = s.units[step];
-  if (unit && unit.kind !== "記号") speak(unit.studyForm);
+  if (unit && unit.kind !== "記号") speakUnit(unit);
 }
 function goStep(next) {
   var s = currentSentence();
@@ -764,7 +863,7 @@ function bottomRows(s, onNext) {
     h("div", { "class": "action-row" }, [
       h("button", { type: "button", "class": "action-btn listen",
         "aria-label": "例文を読み上げる", text: "🔊 例文を聞く",
-        onclick: function () { speak(s.text.replace(/\b[AB]:\s*/g, "")); } }),
+        onclick: function () { speakSentence(s); } }),
       h("button", { type: "button", "class": "action-btn",
         text: study.showTranslation ? "訳をかくす" : "訳を見る",
         onclick: function () { study.showTranslation = !study.showTranslation; render(); } })
@@ -873,9 +972,7 @@ function unitCard(s, unit) {
         ? (unit.symbolName || "記号") + "の英語名を読み上げる"
         : unit.studyForm + " を読み上げる",
       text: "🔊",
-      onclick: function () {
-        speak(unit.kind === "記号" ? (SYMBOL_EN[unit.studyForm] || unit.studyForm) : unit.studyForm);
-      } })
+      onclick: function () { speakUnit(unit); } })
   ]));
   if (unit.kind === "記号") {
     card.appendChild(h("p", { "class": "small dim center mt-2", text: "この記号は、何を表しているかな？" }));
